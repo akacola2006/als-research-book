@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112f43">
+<title>境界・記憶・自己粗視化の数学正典 7.2｜閉包欠陥とその再帰的補完の数学</title>
+<meta name="description" content="未来の問いに答え続けるために何を覚えておく必要があるか。四地点の例で試す。正典7.2の本篇、全巻版と検算資料を公開。">
+<style>
+*{box-sizing:border-box}body{background:#f9f9f4;color:#112f43;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;margin:0}main{max-width:920px;margin:auto;padding:1.8rem clamp(1.1rem,5vw,3.5rem) 3.5rem}header,.row,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.35rem 1rem}header{border-bottom:2px solid #00756c;color:#00675e;font-size:.82rem;font-weight:650;letter-spacing:.05em;padding-bottom:.75rem}h1,h2,.quote{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;line-height:1.55;letter-spacing:.025em;text-wrap:balance}h1{font-size:clamp(1.6rem,4.4vw,2.55rem);margin:.4rem 0 1.1rem}h1 span{display:inline-block}h2{font-size:clamp(1.35rem,3.2vw,1.8rem);margin:.3rem 0 1.1rem}.kicker{color:#00675e;font-weight:700;font-size:clamp(.85rem,2.2vw,1.1rem);margin:2.3rem 0 .5rem}p{margin:.75rem 0}.intro{max-width:40em}.ed{display:inline-block;margin-left:.3em;color:#a4401c;font-size:1.28em;line-height:1}a{color:#00675e;text-underline-offset:.24em;text-decoration-thickness:.07em}a:hover{text-decoration-thickness:.14em}a:focus-visible,button:focus-visible{outline:3px solid #dd8048;outline-offset:4px}.actions{display:flex;gap:.7rem 1.25rem;align-items:center;flex-wrap:wrap;margin:1.7rem 0 .85rem}a.primary,button{background:#00675e;color:white;display:inline-block;text-decoration:none;font:inherit;font-weight:650;padding:.6rem 1.12rem;border:0;cursor:pointer;border-radius:4px}a.primary:hover{background:#004c48}.meta,footer{font-size:.85rem;color:#486172}.experiment{background:#112f43;color:#fcfaf2;border-radius:5px;padding:clamp(1.1rem,4vw,2rem);margin:2rem 0}.experiment .kicker,.experiment a{color:#8ce4d4;font-size:.88rem;margin:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin:1.35rem auto 1rem;text-align:center;max-width:560px}.pair svg{width:100%;max-width:207px;display:block;margin:.45rem auto}figcaption{font-size:clamp(.85rem,2.5vw,1rem)}figure{margin:0}.experiment button{color:#112f43;background:#a9e9dc;font-size:.95rem;padding:.4rem .85rem}.experiment button:hover{background:#f5c68d}.experiment button+button{background:none;color:white;border:1px solid #7a999f;margin-left:.55rem}.experiment button+button:hover{background:#275166}#readout{min-height:4em;font-size:.95rem}#step{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}section+section{margin-top:2.1rem}ol{list-style:none;margin:0;padding:0;border-top:1px solid #c5d1cc}li a{display:grid;grid-template-columns:2.5em 1fr auto;align-items:center;padding:.7rem 0;border-bottom:1px solid #c5d1cc;text-decoration:none}li a:hover{background:#eef4ef}li b{color:#a4401c}li span{color:#516675;font-size:.85rem;margin-left:.65rem}aside{background:#e7f1ee;padding:.7rem 1.2rem;margin:1.5rem 0 2rem;border-left:3px solid #00756c}footer{border-top:1px solid #b2c2c4;margin-top:2.1rem;padding-top:1rem}button[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><span>IDS　/　CGDT　/　AMBR</span><span>2026.12.27　研究用草稿・未査読</span></header>
+<p class="kicker">境界・記憶・自己粗視化の数学正典 <span class="ed">7.2</span></p>
+<h1><span>閉包欠陥と</span><span>その再帰的補完の数学</span></h1>
+<p class="intro">いま見えるものが同じでも、次の問いに対する答えが違うことがある。未来の答えを引き継ぐために、何を、どれだけ残せばよいのか。記憶と修復から出発して、波や空間、重力の方程式が現れる条件を調べる。</p>
+<div class="actions"><a class="primary" href="Canon_72_JA.pdf">本篇を読む　64頁 ↗</a><a href="Canon_72_Complete_JA.pdf">全巻版　2,020頁 ↗</a><a href="Canon_72_Sources.zip" download>原稿と検算資料 ↓</a></div>
+<div class="meta">本篇 PDF 0.8 MB　／　全巻 PDF 33.4 MB　／　資料 ZIP 1.2 MB</div>
+<section class="experiment" aria-labelledby="exp">
+<p class="kicker">第IV部　四地点の実験</p>
+<h2 id="exp">四つの表示がすべてゼロになった。<br>次もゼロだろうか。</h2>
+<p>四地点を輪につなぐ。左の装置では隣から届いた値を平均し、元の値を捨てる。右の装置では、平均からのずれを反転し、平均に足して隣へ送り返す。</p>
+<div class="pair">
+<figure><figcaption>平均で上書き</figcaption><div id="reset"></div></figure>
+<figure><figcaption>ずれを交換</figcaption><div id="exchange"></div></figure>
+</div>
+<div class="row"><span id="step"></span><div><button id="next" hidden>一手進める</button><button id="start" hidden>最初に戻す</button></div></div>
+<p id="readout" aria-live="polite">上に＋1、下に−1を置く。一手後はどちらも全てゼロ。二手後、右の装置だけ上下の符号が入れ替わって値が戻る。</p>
+<a href="Canon_72_JA.pdf#page=34">二手目の差を式で確かめる　34頁 →</a>
+</section>
+<section><h2>本篇の目次</h2>
+<ol>
+<li><a href="Canon_72_JA.pdf#page=5"><b>I</b>可能性と区別の数学<span>5頁</span></a></li>
+<li><a href="Canon_72_JA.pdf#page=11"><b>II</b>閉包欠陥と最小補完の数学<span>11頁</span></a></li>
+<li><a href="Canon_72_JA.pdf#page=18"><b>III</b>自己の誕生と再帰的維持<span>18頁</span></a></li>
+<li><a href="Canon_72_JA.pdf#page=26"><b>IV</b>記憶・時間・位相・慣性<span>26頁</span></a></li>
+<li><a href="Canon_72_JA.pdf#page=37"><b>V</b>共有・空間・次元・因果構造<span>37頁</span></a></li>
+<li><a href="Canon_72_JA.pdf#page=46"><b>VI</b>物質と重力の条件付き再構成<span>46頁</span></a></li>
+<li><a href="Canon_72_JA.pdf#page=56"><b>結</b>結び・検算・訂正・履歴・索引<span>56頁</span></a></li>
+</ol>
+<aside><p><strong>どこまで示せたか</strong></p><p>特定の操作と費用の下で、三次元が選ばれる条件や、アインシュタイン方程式を再構成できる条件を示した。全ての条件を一つの有限な自己維持過程から導くこと、陽子の静止質量と重力定数の絶対値を予測することは未解決である。</p></aside>
+</section>
+<section><h2>計算を追う、原稿に戻る</h2>
+<p><a href="Canon_72_Sources.zip" download>検算資料をダウンロード</a>すると、本篇PDF、Markdown・TeX原稿、図、検算コードと結果が手元に残る。展開後、Python 3.9以降で <code>python verify.py</code> を実行すると、57–58頁の有限例を再計算できる。</p>
+<p><a href="Canon_72_Complete_JA.pdf">全巻版</a>は本篇に正典7.1統合案と関連23稿を収録した。<a href="Canon_72_Complete_JA.pdf#page=61">61–63頁の索引</a>からそれぞれの原稿へ移れる。原稿に後から訂正が入った箇所は<a href="Canon_72_JA.pdf#page=59">本篇59頁</a>を参照。</p>
+</section>
+<footer><a href="Boundary_Memory_Canon_v7_0_JA.pdf">旧版　正典7.0 全巻PDF</a><a href="https://note.com/ids2026/n/na1f3f1366bc8">解説　有限の記憶から立ち上がる時空と重力の輪郭 ↗</a></footer>
+</main>
+<script>
+(function(){
+const el=id=>document.getElementById(id),pts=[[100,28],[172,100],[100,172],[28,100]];
+const msg=['上に＋1、下に−1。左右はゼロ。両方とも同じ配置から始める。','すべての点がゼロ。ここで表示だけを引き継いだ人に、二手目を言い当てられるだろうか。','左はゼロのまま。右は上が−1、下が＋1になる。平均を取ったときに消えた差が、送り返す値に残っていた。','また両方ともゼロ。右の装置は一手目と同じ表示なのに、次に現れる符号は一手目の後と逆になる。','右だけが初期配置に戻った。この輪では四手が一周期になる。'];
+let t=0;
+function draw(node,a){
+const q=[a,0,-a,0],label=v=>v>0?'＋1':v<0?'−1':'0';
+node.innerHTML='<svg viewBox="0 0 200 200" role="img" aria-label="上から時計回りに'+q.map(label).join('、')+'"><path d="M100 28L172 100 100 172 28 100Z" fill="none" stroke="#80a6a4" stroke-width="3"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="24" fill="'+(q[i]>0?'#78e4cd':q[i]<0?'#ffb274':'#31516a')+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="19" fill="'+(q[i]?'#112f43':'#fff')+'">'+label(q[i])+'</text>').join('')+'</svg>'
+}
+function render(){draw(el('reset'),t===0?1:0);draw(el('exchange'),[1,0,-1,0,1][t]);el('step').textContent=t?t+'手目':'初期配置';el('readout').textContent=msg[t];el('next').textContent=t===4?'もう一度':'一手進める'}
+el('next').onclick=()=>{t=(t+1)%5;render()};el('start').onclick=()=>{t=0;render()};el('next').hidden=el('start').hidden=false;render()
+})();
+</script></body></html>
